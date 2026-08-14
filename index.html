@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>MP5P2A4</title>
+
+</head>
+<body>
+
+	<h1> Sort the Entered Array	</h1>
+	<h3>Array to be sorted : [20, 10, 50, 30 ,40]</h3>
+	
+	<button onclick="SortArray()">Sort</button>
+
+		<p id="Output"></p>
+</body>
+<script>
+	let ArrayVals = [20, 10, 50, 30 ,40];
+	function SortArray(){
+		let Before = "Before Sorting:<br>";
+		for (let i = 0; i < ArrayVals.length; i++){
+			Before += "Index " + i + ": " + ArrayVals[i] + "<br>";
+		}
+
+		for (let i = 0; i < ArrayVals.length; i++){
+			for (let j = 0; j < ArrayVals.length - 1; j++){
+				if (ArrayVals[j] > ArrayVals[j + 1]) {
+					let temp = ArrayVals[j];
+					ArrayVals[j] = ArrayVals[j + 1];
+					ArrayVals[j + 1] = temp;
+				}
+			}
+		}
+
+		let After = "After Sorting:<br>";
+		for (let i = 0; i < ArrayVals.length; i++){
+			After += "Index " + i + ": " + ArrayVals[i] + "<br>";
+		}
+
+		document.getElementById('Output').innerHTML = Before + "<br>" + After;
+	}
+</script>
+</html>
